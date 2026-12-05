@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim | Güven Teknoloji</title>
+<meta name="description" content="Güven Teknoloji iletişim bilgileri, harita ve şikayet/öneri formu.">
+<meta property="og:title" content="İletişim | Güven Teknoloji">
+<meta property="og:description" content="Güven Teknoloji iletişim bilgileri, harita ve şikayet/öneri formu.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Güven Teknoloji">
+<link rel="icon" type="image/svg+xml" href="images/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="css/animate.css">
+<link rel="stylesheet" href="css/icomoon.css">
+<link rel="stylesheet" href="css/bootstrap.css">
+<link rel="stylesheet" href="css/flexslider.css">
+<link rel="stylesheet" href="css/owl.carousel.min.css">
+<link rel="stylesheet" href="css/owl.theme.default.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/brand.css">
+<script src="js/modernizr-2.6.2.min.js"></script>
+</head>
+<body data-page="contact">
+<div class="fh5co-loader"></div>
+<div id="page">
+  <div id="gt-header" data-active="contact"></div>
+
+  <header id="fh5co-header" class="fh5co-cover fh5co-cover-sm gt-cover-foto" role="banner" style="background-image:url(images/kapak/kapak-aksesuar.jpg);">
+    <div class="overlay"></div>
+    <div class="container"><div class="row"><div class="col-md-8 col-md-offset-2 text-center">
+      <div class="display-t"><div class="display-tc"><h1>İletişim</h1><h2>Bize ulaşın, şikayet ve önerilerinizi iletin</h2></div></div>
+    </div></div></div>
+  </header>
+  <main id="gt-main">
+    <section class="gt-section" aria-labelledby="h-info"><div class="container"><div class="row">
+      <div class="col-md-5"><h2 id="h-info" class="gt-left-title">İletişim bilgileri</h2><div id="gt-contact-info"></div></div>
+      <div class="col-md-7"><div class="gt-map" id="gt-map"></div></div>
+    </div></div></section>
+
+    <section class="gt-section gt-section-soft" aria-labelledby="h-form"><div class="container"><div class="row"><div class="col-md-8 col-md-offset-2">
+      <div class="gt-section-head animate-box"><h2 id="h-form">Şikayet ve Öneri Formu</h2><p>Mesajınız müşteri ilişkileri temsilcimize iletilir. Yıldızlı (*) alanlar zorunludur.</p></div>
+      <form id="gt-msg-form" class="gt-form" novalidate>
+        <div class="form-group gt-field"><label for="m-name">Ad Soyad <span class="gt-req" aria-hidden="true">*</span></label><input class="form-control" type="text" id="m-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="m-name-err"><p class="gt-error" id="m-name-err" aria-live="polite"></p></div>
+        <div class="form-group gt-field"><label for="m-email">E-posta <span class="gt-req" aria-hidden="true">*</span></label><input class="form-control" type="email" id="m-email" name="email" autocomplete="email" maxlength="120" required aria-describedby="m-email-err"><p class="gt-error" id="m-email-err" aria-live="polite"></p></div>
+        <div class="form-group gt-field"><label for="m-type">Konu türü <span class="gt-req" aria-hidden="true">*</span></label><select class="form-control" id="m-type" name="type" required aria-describedby="m-type-err"><option value="">Seçiniz</option><option>Şikayet</option><option>Öneri</option><option>Bilgi</option></select><p class="gt-error" id="m-type-err" aria-live="polite"></p></div>
+        <div class="form-group gt-field"><label for="m-title">Başlık <span class="gt-req" aria-hidden="true">*</span></label><input class="form-control" type="text" id="m-title" name="title" maxlength="120" required aria-describedby="m-title-err"><p class="gt-error" id="m-title-err" aria-live="polite"></p></div>
+        <div class="form-group gt-field"><label for="m-msg">Mesaj <span class="gt-req" aria-hidden="true">*</span></label><textarea class="form-control" id="m-msg" name="message" rows="6" maxlength="2000" required aria-describedby="m-msg-hint m-msg-err"></textarea><span class="gt-hint" id="m-msg-hint">En az 20 karakter.</span><p class="gt-error" id="m-msg-err" aria-live="polite"></p></div>
+        <p><button type="submit" class="btn btn-primary btn-lg">Gönder</button></p>
+      </form>
+      <div class="gt-success" id="gt-msg-success" hidden>
+        <h3 id="gt-msg-success-title" tabindex="-1">Mesajınız alındı</h3>
+        <p role="status">Mesajınız müşteri ilişkileri temsilcimize (<strong class="gt-cs-email"></strong>) iletilmek üzere kaydedildi. Teşekkür ederiz.</p>
+        <div id="gt-msg-summary"></div>
+        <p class="gt-note">Bu bir demo sitedir: mesaj bu tarayıcıda saklanır, gerçek e-posta gönderimi yapılmaz. Dilerseniz aşağıdaki düğmeyle e-posta uygulamanızdan gönderebilirsiniz.</p>
+        <p><a class="btn btn-primary" id="gt-msg-mailto" href="mailto:">E-posta uygulamasıyla gönder</a> <button type="button" class="btn btn-outline" id="gt-msg-again">Yeni mesaj yaz</button></p>
+      </div>
+    </div></div></div></section>
+  </main>
+
+  <div id="gt-cta"></div>
+  <div id="gt-footer"></div>
+</div>
+<div class="gototop js-top"><a href="#page" class="js-gotop" aria-label="Sayfa başına dön"><i class="icon-arrow-up" aria-hidden="true"></i></a></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.easing.1.3.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.waypoints.min.js"></script>
+<script src="js/owl.carousel.min.js"></script>
+<script src="js/jquery.countTo.js"></script>
+<script src="js/jquery.flexslider-min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.claude/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Yerel çalışma ve taslak klasörleri (repo dışında tutulur)
+docs/
+PROJE-ISTERLERI/
+REFERANS-SITE/
+görseller/

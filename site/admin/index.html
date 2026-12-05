@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yönetim Paneli Girişi – Güven Teknoloji</title>
+<link rel="icon" type="image/svg+xml" href="../images/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="../css/bootstrap.css">
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="adm-body">
+<main class="adm-login">
+  <div class="adm-login-card">
+    <img class="adm-login-logo" src="../images/brand/logo.svg" alt="Güven Teknoloji">
+    <h1>Yönetim Paneli Girişi</h1>
+    <div class="adm-demo-box" role="note">
+      <strong>Bu ekran demo amaçlıdır; gerçek kimlik doğrulama yoktur.</strong><br>
+      Demo bilgileri &ndash; kullanıcı: <code>admin</code> &nbsp; şifre: <code>demo2026</code>
+    </div>
+    <div id="login-error" class="alert alert-danger" role="alert" hidden></div>
+    <form id="login-form" novalidate autocomplete="off">
+      <div class="form-group" id="g-user">
+        <label for="f-user" class="control-label">Kullanıcı adı</label>
+        <input type="text" class="form-control" id="f-user" name="user" autocomplete="username" aria-describedby="e-user">
+        <span class="help-block" id="e-user" hidden></span>
+      </div>
+      <div class="form-group" id="g-pass">
+        <label for="f-pass" class="control-label">Şifre</label>
+        <input type="password" class="form-control" id="f-pass" name="pass" autocomplete="current-password" aria-describedby="e-pass">
+        <span class="help-block" id="e-pass" hidden></span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Giriş yap</button>
+    </form>
+    <p class="adm-login-links"><a href="../index.html">&larr; Siteye dön</a></p>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('login-form'), errBox = document.getElementById('login-error');
+  function setErr(id, msg) {
+    var g = document.getElementById('g-' + id), e = document.getElementById('e-' + id), inp = document.getElementById('f-' + id);
+    if (msg) { g.classList.add('has-error'); e.textContent = msg; e.hidden = false; inp.setAttribute('aria-invalid', 'true'); }
+    else { g.classList.remove('has-error'); e.hidden = true; inp.removeAttribute('aria-invalid'); }
+  }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var u = document.getElementById('f-user').value.trim(), p = document.getElementById('f-pass').value, bad = false;
+    errBox.hidden = true;
+    setErr('user', u ? '' : 'Kullanıcı adı gerekli.');
+    setErr('pass', p ? '' : 'Şifre gerekli.');
+    if (!u) { document.getElementById('f-user').focus(); return; }
+    if (!p) { document.getElementById('f-pass').focus(); return; }
+    if (u === 'admin' && p === 'demo2026') {
+      try { sessionStorage.setItem('gt_admin', '1'); } catch (e) { bad = true; }
+      if (bad) { errBox.textContent = 'Tarayıcı oturum depolamasına izin vermiyor; panel açılamaz.'; errBox.hidden = false; return; }
+      window.location.href = 'panel.html#dashboard';
+    } else {
+      errBox.textContent = 'Kullanıcı adı veya şifre hatalı. Demo bilgilerini kullanın.';
+      errBox.hidden = false;
+      document.getElementById('f-pass').value = '';
+      document.getElementById('f-user').focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
